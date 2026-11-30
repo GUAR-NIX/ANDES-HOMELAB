@@ -10,7 +10,7 @@
 > como código a la detección de un ataque y la recuperación ante desastres, con los resultados medidos.
 
 > 📘 **Bitácora paso a paso** — todo el proceso de construcción en 185 páginas y 434 capturas de pantalla:
-> **[Ver la bitácora (PDF)](BITACORA-PASO-A-PASO.pdf)**
+> **[Ver la bitácora (PDF)](https://github.com/GUAR-NIX/ANDES-HOMELAB/releases/download/artifacts-v1/BITACORA-PASO-A-PASO.pdf)**
 > (las credenciales aparecen tapadas; [qué se ocultó y por qué](docs/bitacora/README.md)).
 
 Red segmentada, Active Directory, PKI propia, infraestructura como código, CI/CD, observabilidad, SIEM y recuperación
@@ -47,7 +47,7 @@ partir de código), se **ataca** (se simula un incidente y se mide cuánto tarda
 | Las copias de seguridad funcionan de verdad | **6 de 6** simulacros de recuperación superados |
 
 Explicación completa, fase por fase y con los problemas reales que hubo que resolver: **[Guía del proyecto](docs/GUIA-DEL-PROYECTO.md)**.
-Todo el paso a paso con 434 capturas de pantalla: **[Bitácora de implementación (PDF, 185 páginas)](BITACORA-PASO-A-PASO.pdf)**.
+Todo el paso a paso con 434 capturas de pantalla: **[Bitácora de implementación (PDF, 185 páginas)](https://github.com/GUAR-NIX/ANDES-HOMELAB/releases/download/artifacts-v1/BITACORA-PASO-A-PASO.pdf)**.
 ¿Algún término no te suena? **[Glosario](docs/GLOSARIO.md)**.
 
 ---
@@ -186,7 +186,7 @@ qué se cambió para que no vuelvan a pasar (detalle en la [guía](docs/GUIA-DEL
 
 ```
 .
-├── BITACORA-PASO-A-PASO.pdf   El proceso completo: 185 páginas y 434 capturas
+├── (Release artifacts-v1)     BITACORA-PASO-A-PASO.pdf: el proceso completo, 185 páginas y 434 capturas
 ├── terraform/          Máquinas virtuales declaradas como código (Proxmox)
 ├── ansible/            Configuración de los servidores en 9 roles + playbooks
 │   ├── roles/          hardening, ad_member, andes_app, nginx_proxy, wazuh_agent, node_exporter, patching…

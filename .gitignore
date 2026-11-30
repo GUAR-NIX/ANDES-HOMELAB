@@ -10,3 +10,7 @@ vault-pass*
 tfplan
 *.retry
 __pycache__/
+
+# Large documents live in the GitHub Release artifacts-v1, not in Git
+/BITACORA-PASO-A-PASO.pdf
+*.docx

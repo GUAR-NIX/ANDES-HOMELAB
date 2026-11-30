@@ -1,6 +1,6 @@
 # Bitácora de implementación (Fases 0 a 11)
 
-**[📄 Abrir la bitácora en PDF](../../BITACORA-PASO-A-PASO.pdf)** (185 páginas)
+**[📄 Abrir la bitácora en PDF](https://github.com/GUAR-NIX/ANDES-HOMELAB/releases/download/artifacts-v1/BITACORA-PASO-A-PASO.pdf)** (185 páginas)
 
 Es el diario de obra del proyecto: cada paso, en el orden en que se hizo, con **434 capturas de pantalla**, los comandos
 ejecutados, los errores que aparecieron y cómo se resolvieron. Es la evidencia de que todo lo que se cuenta en el

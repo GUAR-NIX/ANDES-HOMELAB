@@ -25,7 +25,7 @@ Workstation. **This is a lab**, not a production environment: private addresses,
 | **Interest in tests and CI** | [Workflow](.github/workflows/ci.yml): gitleaks, Terraform, ansible-lint, Trivy · [runs](https://github.com/GUAR-NIX/ANDES-HOMELAB/actions) |
 | **Interest in the design** | [Architecture](#architecture) · [8 decision records](docs/adr/README.md) · [diagrams](docs/diagramas/README.md) |
 | **Interest in operations** | [Runbooks](docs/runbooks/README.md) · [drill results](docs/dr/resultados-simulacros.md) · [incident report](docs/incidents/INC-0001.md) |
-| **Time for the whole story** | [Project guide](docs/GUIA-DEL-PROYECTO.md) · [build log, 185 pages and 434 screenshots](BITACORA-PASO-A-PASO.pdf) ([what was redacted and why](docs/bitacora/README.md)) |
+| **Time for the whole story** | [Project guide](docs/GUIA-DEL-PROYECTO.md) · [build log, 185 pages and 434 screenshots](https://github.com/GUAR-NIX/ANDES-HOMELAB/releases/download/artifacts-v1/BITACORA-PASO-A-PASO.pdf) ([what was redacted and why](docs/bitacora/README.md)) |
 
 This page is in English; the linked documents (guide, ADRs, runbooks, reports) are in Spanish.
 
@@ -100,7 +100,7 @@ from code), **attacked** (an incident is simulated and the time to detect it is 
 
 The measured results are in the table at the top of this page. Full explanation, phase by phase, including the real problems that had to be solved:
 **[Project guide (Spanish)](docs/GUIA-DEL-PROYECTO.md)**. The whole process with 434 screenshots:
-**[Implementation log (PDF, 185 pages, Spanish)](BITACORA-PASO-A-PASO.pdf)**. Unfamiliar term?
+**[Implementation log (PDF, 185 pages, Spanish)](https://github.com/GUAR-NIX/ANDES-HOMELAB/releases/download/artifacts-v1/BITACORA-PASO-A-PASO.pdf)**. Unfamiliar term?
 **[Glossary (Spanish)](docs/GLOSARIO.md)**.
 
 ---
@@ -240,7 +240,7 @@ was changed so they do not happen again (detail in the [guide](docs/GUIA-DEL-PRO
 
 ```
 .
-├── BITACORA-PASO-A-PASO.pdf   The complete process: 185 pages and 434 screenshots (Spanish)
+├── (release artifacts-v1)     BITACORA-PASO-A-PASO.pdf: the complete process, 185 pages and 434 screenshots (Spanish)
 ├── terraform/          Virtual machines declared as code (Proxmox)
 ├── ansible/            Server configuration in 9 roles + playbooks
 │   ├── roles/          hardening, ad_member, andes_app, nginx_proxy, wazuh_agent, node_exporter, patching…
