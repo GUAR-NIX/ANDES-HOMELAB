@@ -1,9 +1,11 @@
-# Copia de la configuración de OPNsense
+🇺🇸 **English** · 🇪🇸 [Español](README.es.md)
 
-En el entorno real, `scripts/fase9/opnsense-backup.sh` exporta cada día a las 03:15 el `config.xml` del firewall,
-lo cifra con Ansible Vault y lo guarda aquí como `config.xml.vault` (un commit por cada cambio). Ver
-[ADR-0008](../../docs/adr/ADR-0008-opnsense-xml-cifrado.md) y [RB-DR-04](../../docs/dr/RB-DR-04-firewall.md).
+# OPNsense configuration backup
 
-**Esta es la versión pública del repositorio:** el archivo cifrado no se incluye, porque contiene la configuración
-completa del firewall y la clave de la CA interna. Aunque va cifrado, publicarlo permitiría intentar descifrarlo
-sin límite de intentos.
+In the real environment, `scripts/fase9/opnsense-backup.sh` exports the firewall's `config.xml` every day at 03:15,
+encrypts it with Ansible Vault and stores it here as `config.xml.vault` (one commit per change). See
+[ADR-0008](../../docs/adr/ADR-0008-opnsense-xml-cifrado.md) and [RB-DR-04](../../docs/dr/RB-DR-04-firewall.md) (Spanish).
+
+**This is the public version of the repository:** the encrypted file is not included, because it contains the complete
+firewall configuration and the internal CA key. Even encrypted, publishing it would allow unlimited attempts to
+decrypt it.

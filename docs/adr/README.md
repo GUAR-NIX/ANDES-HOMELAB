@@ -1,38 +1,41 @@
-# Registro de decisiones de arquitectura (ADR)
+🇺🇸 **English** · 🇪🇸 [Español](README.es.md)
 
-Cada decisión que condiciona el diseño queda escrita con su contexto, la alternativa elegida, las descartadas y lo que
-implica. Un ADR no se edita para cambiar la decisión: se escribe uno nuevo que lo sustituye y se marca el antiguo.
+# Architecture decision records (ADR)
 
-| ADR | Decisión | Estado |
+Every decision that shapes the design is written down with its context, the chosen alternative, the discarded ones and
+what it implies. An ADR is not edited to change the decision: a new one is written to supersede it and the old one is
+marked. The ADRs themselves are in Spanish.
+
+| ADR | Decision | Status |
 |---|---|---|
-| [0001](ADR-0001-proxmox-anidado.md) | Proxmox VE anidado en VMware Workstation sobre el portátil | Aceptada |
-| [0002](ADR-0002-seis-vlan.md) | Seis VLAN con OPNsense y denegación por defecto entre segmentos | Aceptada |
-| [0003](ADR-0003-server-core.md) | Controlador de dominio en Windows Server 2025 Core | Aceptada |
-| [0004](ADR-0004-estado-terraform.md) | Estado de Terraform fuera de Git | Aceptada |
-| [0005](ADR-0005-terraform-bpg.md) | Proveedor bpg/proxmox e importación de las VM existentes | Aceptada |
-| [0006](ADR-0006-ca-intermedia.md) | PKI propia de dos niveles (raíz + emisora) en OPNsense | Aceptada |
-| [0007](ADR-0007-pbs-ventana-copias.md) | Proxmox Backup Server con ventana diaria de copias | Aceptada |
-| [0008](ADR-0008-opnsense-xml-cifrado.md) | Copia de OPNsense cifrada en git en lugar de os-git-backup | Aceptada |
+| [0001](ADR-0001-proxmox-anidado.md) | Nested Proxmox VE in VMware Workstation on the laptop | Accepted |
+| [0002](ADR-0002-seis-vlan.md) | Six VLANs with OPNsense and default deny between segments | Accepted |
+| [0003](ADR-0003-server-core.md) | Domain controller on Windows Server 2025 Core | Accepted |
+| [0004](ADR-0004-estado-terraform.md) | Terraform state kept out of Git | Accepted |
+| [0005](ADR-0005-terraform-bpg.md) | bpg/proxmox provider and import of the existing VMs | Accepted |
+| [0006](ADR-0006-ca-intermedia.md) | Own two-tier PKI (root + issuing) on OPNsense | Accepted |
+| [0007](ADR-0007-pbs-ventana-copias.md) | Proxmox Backup Server with a daily backup window | Accepted |
+| [0008](ADR-0008-opnsense-xml-cifrado.md) | Encrypted OPNsense backup in Git instead of os-git-backup | Accepted |
 
-## Plantilla
+## Template
 
 ```markdown
-# ADR-00XX · Título corto
+# ADR-00XX · Short title
 
-| Estado | Fecha | Fase |
+| Status | Date | Phase |
 |---|---|---|
-| Propuesta / Aceptada / Sustituida por ADR-00YY | AAAA-MM-DD | N |
+| Proposed / Accepted / Superseded by ADR-00YY | YYYY-MM-DD | N |
 
-## Contexto
-Qué problema hay y qué restricciones existen.
+## Context
+What the problem is and what constraints exist.
 
-## Decisión
-Qué se hace, en una o dos frases claras.
+## Decision
+What is done, in one or two clear sentences.
 
-## Alternativas consideradas
-- Opción A: por qué no.
-- Opción B: por qué no.
+## Alternatives considered
+- Option A: why not.
+- Option B: why not.
 
-## Consecuencias
-Lo que se gana, lo que se acepta y lo que queda por vigilar.
+## Consequences
+What is gained, what is accepted and what remains to be watched.
 ```

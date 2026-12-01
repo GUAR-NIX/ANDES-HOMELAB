@@ -6,7 +6,7 @@ Los términos técnicos del proyecto explicados con palabras sencillas, con un e
 
 | Término | Qué es | En Andes |
 |---|---|---|
-| **ADR** (Architecture Decision Record) | Documento breve que explica una decisión de diseño: el contexto, las alternativas y por qué se eligió una | 8 ADR en [docs/adr](adr/README.md) |
+| **ADR** (Architecture Decision Record) | Documento breve que explica una decisión de diseño: el contexto, las alternativas y por qué se eligió una | 8 ADR en [docs/adr](adr/README.es.md) |
 | **AGDLP** | Modelo de permisos de Active Directory: cuentas → grupos globales → grupos de dominio local → permisos. Nunca se dan permisos a una persona directamente | Estructura de grupos del dominio |
 | **Active Directory (AD)** | El directorio de Microsoft que centraliza usuarios, contraseñas, equipos y permisos de una empresa | DC01, dominio `corp.lab.internal` |
 | **Ansible** | Herramienta que configura servidores a partir de archivos de texto (*playbooks* y *roles*), sin instalar agentes | 9 roles en [ansible/roles](../ansible/roles) |
@@ -40,7 +40,7 @@ Los términos técnicos del proyecto explicados con palabras sencillas, con un e
 | **Proxmox Backup Server (PBS)** | Servidor de copias de Proxmox: cifradas, deduplicadas y verificables | SRV-PBS01 |
 | **Proxy inverso** | Servidor que recibe las peticiones de los usuarios y las reenvía a la aplicación, sin exponerla | nginx en SRV-WEB01 |
 | **Regla 3-2-1** | Tres copias de los datos, en dos soportes distintos y una fuera del sitio | Copia principal + segunda copia sincronizada (la externa, riesgo aceptado) |
-| **Runbook** | Procedimiento paso a paso para una tarea concreta, para que cualquiera pueda hacerla bien | 6 runbooks en [docs/runbooks](runbooks/README.md) |
+| **Runbook** | Procedimiento paso a paso para una tarea concreta, para que cualquiera pueda hacerla bien | 6 runbooks en [docs/runbooks](runbooks/README.es.md) |
 | **RPO / RTO** | Cuántos datos se pueden perder (RPO) y cuánto tiempo puede estar caído un servicio (RTO) | RTO medido de 5 min 19 s en DR-01 |
 | **SIEM** | Sistema que centraliza los registros de seguridad de toda la empresa y detecta ataques | Wazuh (SRV-SIEM01) |
 | **SLO** | Objetivo de nivel de servicio: por ejemplo, «la web disponible el 99 % del tiempo» | SLO del 99 % con informe semanal |

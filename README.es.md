@@ -11,7 +11,7 @@
 
 > 📘 **Bitácora paso a paso** — todo el proceso de construcción en 185 páginas y 434 capturas de pantalla:
 > **[Ver la bitácora (PDF)](https://github.com/GUAR-NIX/ANDES-HOMELAB/releases/download/artifacts-v1/BITACORA-PASO-A-PASO.pdf)**
-> (las credenciales aparecen tapadas; [qué se ocultó y por qué](docs/bitacora/README.md)).
+> (las credenciales aparecen tapadas; [qué se ocultó y por qué](docs/bitacora/README.es.md)).
 
 Red segmentada, Active Directory, PKI propia, infraestructura como código, CI/CD, observabilidad, SIEM y recuperación
 ante desastres de una empresa ficticia (**Andes Logística**, dominio `corp.lab.internal`), desplegados y operados en un
@@ -22,7 +22,7 @@ lo que se afirma aquí se midió.
 
 > **Versión pública.** Es el mismo código y la misma documentación que el repositorio de trabajo, sin historial y sin
 > los dos archivos cifrados con Ansible Vault (los secretos y la copia de OPNsense). Su estructura se documenta en
-> [vault.yml.example](ansible/group_vars/all/vault.yml.example) y [backups/opnsense](backups/opnsense/README.md).
+> [vault.yml.example](ansible/group_vars/all/vault.yml.example) y [backups/opnsense](backups/opnsense/README.es.md).
 
 ---
 
@@ -113,7 +113,7 @@ entre redes. Cada red tiene un propósito:
 
 Regla de oro: **todo está bloqueado entre redes salvo 12 flujos documentados** (por ejemplo: «los empleados pueden
 abrir la web por HTTPS»). Si el servidor web de la DMZ es comprometido, no puede llegar al controlador de dominio:
-está probado. Más diagramas (flujos del firewall, dependencias, copias, flujo de cambios): [docs/diagramas](docs/diagramas/README.md).
+está probado. Más diagramas (flujos del firewall, dependencias, copias, flujo de cambios): [docs/diagramas](docs/diagramas/README.es.md).
 
 ## Cómo se construyó: 11 fases
 
@@ -149,7 +149,7 @@ Cada fase se apoya en la anterior. El detalle (objetivo, decisiones, problemas r
 | Recuperación ante desastres | 6 simulacros superados: VM restaurada en **5 min 19 s**, servidor reconstruido + base de datos en 7 min 11 s (RPO 12 h), firewall en 3 min 38 s, usuario de AD en 0,05 s, copia corrupta detectada y reparada |
 | Operación | Parcheo con Ansible, revisión semanal y de accesos automáticas con informe en git, capacidad del hipervisor en Grafana |
 
-Detalle de cada medida: [docs/dr/resultados-simulacros.md](docs/dr/resultados-simulacros.md), [docs/incidents/INC-0001.md](docs/incidents/INC-0001.md), [docs/operacion](docs/operacion/README.md).
+Detalle de cada medida: [docs/dr/resultados-simulacros.md](docs/dr/resultados-simulacros.md), [docs/incidents/INC-0001.md](docs/incidents/INC-0001.md), [docs/operacion](docs/operacion/README.es.md).
 
 ## Problemas reales que hubo que resolver
 
@@ -180,7 +180,7 @@ qué se cambió para que no vuelvan a pasar (detalle en la [guía](docs/GUIA-DEL
 | Observabilidad | Métricas, alertas a Telegram, SLO, capacidad del anfitrión | [monitoring/](monitoring), [docs/operacion/capacidad.md](docs/operacion/capacidad.md) |
 | SIEM y respuesta | Wazuh, FIM con who-data, respuesta activa, runbook y post-mortem | [RB-IR-01](docs/runbooks/RB-IR-01.md), [INC-0001](docs/incidents/INC-0001.md) |
 | Copias y continuidad | Proxmox Backup Server cifrado, regla 3-2-1, ventana diaria de copias, plan de continuidad | [docs/dr](docs/dr/plan-continuidad.md), [ADR-0007](docs/adr/ADR-0007-pbs-ventana-copias.md) |
-| Operación | ADR, runbooks, gestión de cambios, inventario automático, rutinas programadas | [docs/](docs/README.md) |
+| Operación | ADR, runbooks, gestión de cambios, inventario automático, rutinas programadas | [docs/](docs/README.es.md) |
 
 ## Mapa del repositorio
 
@@ -216,9 +216,9 @@ qué se cambió para que no vuelvan a pasar (detalle en la [guía](docs/GUIA-DEL
 | Si eres… | Lee esto |
 |---|---|
 | **Reclutador o responsable de RR. HH.** | «En 30 segundos» (arriba) y la tabla de resultados medidos |
-| **Responsable técnico** | La [guía del proyecto](docs/GUIA-DEL-PROYECTO.md), las [ADR](docs/adr/README.md) y el [incidente INC-0001](docs/incidents/INC-0001.md) |
+| **Responsable técnico** | La [guía del proyecto](docs/GUIA-DEL-PROYECTO.md), las [ADR](docs/adr/README.es.md) y el [incidente INC-0001](docs/incidents/INC-0001.md) |
 | **Ingeniero que quiere ver código** | [ansible/roles](ansible/roles), [terraform](terraform), [ci.yml](.github/workflows/ci.yml) y [scripts/reconstruir-servidor.sh](scripts/reconstruir-servidor.sh) |
-| **Alguien que quiere replicarlo** | «Cómo reproducirlo» (abajo) y [docs/README.md](docs/README.md) |
+| **Alguien que quiere replicarlo** | «Cómo reproducirlo» (abajo) y [docs/README.md](docs/README.es.md) |
 
 ## Cómo reproducirlo
 
@@ -235,10 +235,10 @@ Workstation. En Windows hay que desactivar la integridad de memoria (HVCI) para 
    terraform -chdir=terraform apply             # VM declaradas en servers.auto.tfvars
    cd ansible && ansible-playbook site.yml      # línea base, agentes, Docker, app, proxy, unión a AD
    ```
-5. Monitorización, SIEM y Proxmox Backup Server; después, las rutinas de [docs/operacion](docs/operacion/README.md).
+5. Monitorización, SIEM y Proxmox Backup Server; después, las rutinas de [docs/operacion](docs/operacion/README.es.md).
 
 Antes del paso 4, crea tus propios secretos a partir de [vault.yml.example](ansible/group_vars/all/vault.yml.example).
-Para operarlo: [docs/README.md](docs/README.md) (primeros pasos) y [docs/runbooks](docs/runbooks/README.md).
+Para operarlo: [docs/README.md](docs/README.es.md) (primeros pasos) y [docs/runbooks](docs/runbooks/README.es.md).
 
 ## Limitaciones (honestas)
 

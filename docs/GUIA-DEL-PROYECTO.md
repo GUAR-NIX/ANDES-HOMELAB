@@ -92,7 +92,7 @@ servidor. Hay que separar y controlar.
 **Cómo se comprobó:** pruebas de conectividad de cada flujo permitido **y de los prohibidos**. Por ejemplo, desde el
 servidor de la DMZ hacia el controlador de dominio por SMB (445): **bloqueado y registrado**. Se puede ver en el vídeo.
 
-**Diagrama:** [docs/diagramas](diagramas/README.md).
+**Diagrama:** [docs/diagramas](diagramas/README.es.md).
 
 ---
 
@@ -259,14 +259,14 @@ arrancar: se fijó el orden y se añadió un aviso al script.
 **Problema que resuelve:** si solo una persona sabe cómo funciona, la empresa depende de ella.
 
 **Qué se hizo**
-- **8 ADR** (decisiones de arquitectura): el **porqué** de cada elección importante ([adr/](adr/README.md)).
+- **8 ADR** (decisiones de arquitectura): el **porqué** de cada elección importante ([adr/](adr/README.es.md)).
 - **Runbooks** paso a paso: alta de empleado, renovar certificados, parcheo mensual, disco lleno, restaurar una VM y
-  respuesta a incidentes ([runbooks/](runbooks/README.md)).
+  respuesta a incidentes ([runbooks/](runbooks/README.es.md)).
 - **Gestión de cambios**: estándar, normal y de emergencia, con **19 cambios registrados** con su riesgo y su reversión
-  ([cambios/](cambios/README.md)).
+  ([cambios/](cambios/README.es.md)).
 - **Inventario automático** desde la API de Proxmox y los *facts* de Ansible ([inventario/](inventario/inventario.md)).
 - **Rutinas programadas**: revisión semanal automática (copias, alertas, SLO, vulnerabilidades) y revisión trimestral
-  de accesos contra una línea base, con informes que se guardan solos en git ([operacion/](operacion/README.md)).
+  de accesos contra una línea base, con informes que se guardan solos en git ([operacion/](operacion/README.es.md)).
 - **Capacidad**: métricas del propio hipervisor y alertas de memoria y disco antes de que sea tarde.
 
 ---

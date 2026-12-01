@@ -1,20 +1,22 @@
-# Rutinas operativas
+🇺🇸 **English** · 🇪🇸 [Español](README.es.md)
 
-| Rutina | Frecuencia | Cómo | Estado |
+# Operational routines
+
+| Routine | Frequency | How | Status |
 |---|---|---|---|
-| Copias de seguridad | Diaria 22:00 | Ventana automática en PVE01 (ADR-0007); log en `/var/log/andes-ventana-backup.log` | En marcha |
-| Revisión semanal | Lunes 09:00 | `scripts/revision-semanal.py` (temporizador en ADM-ANS01): copias, alertas, SLO, disco, certificados, Wazuh, parches; informe en [informes/](informes/) | En marcha |
-| Parcheo mensual | Segundo martes | RB-03: `ansible-playbook patch.yml` (rol `patching`, uno a uno) | En marcha |
-| Revisión de accesos | Día 1 de cada trimestre | `scripts/revision-accesos.py` (temporizador en ADM-ANS01): AD privilegiado, Proxmox, claves SSH contra la línea base + lista manual; informe en [accesos/](accesos/) | En marcha |
-| Capacidad | Mensual | Panel Grafana "Capacidad PVE01", alertas CapacidadThinPool/CapacidadRamPVE01 y [capacidad.md](capacidad.md) | En marcha |
-| Inventario | Tras cada cambio de VM | `python3 scripts/inventario.py` y commit | En marcha |
+| Backups | Daily 22:00 | Automatic window on PVE01 (ADR-0007); log in `/var/log/andes-ventana-backup.log` | Running |
+| Weekly review | Monday 09:00 | `scripts/revision-semanal.py` (timer on ADM-ANS01): backups, alerts, SLOs, disk, certificates, Wazuh, patches; report in [informes/](informes/) | Running |
+| Monthly patching | Second Tuesday | RB-03: `ansible-playbook patch.yml` (`patching` role, one host at a time) | Running |
+| Access review | Day 1 of each quarter | `scripts/revision-accesos.py` (timer on ADM-ANS01): privileged AD, Proxmox, SSH keys against the baseline + manual list; report in [accesos/](accesos/) | Running |
+| Capacity | Monthly | Grafana "Capacidad PVE01" panel, CapacidadThinPool/CapacidadRamPVE01 alerts and [capacidad.md](capacidad.md) | Running |
+| Inventory | After every VM change | `python3 scripts/inventario.py` and commit | Running |
 
-## Hallazgos pendientes
-- 2026-11-22 · RESUELTO: SRV-APP01 con el kernel 6.8.0-147 (reconstruido desde la plantilla). El rol de parcheo lo
-  reinició con el 151 y purgó el viejo.
-- 2026-11-22 · RESUELTO: `openipmi.service` fallido en 4 servidores (`ipmitool` llega como recomendado de
-  node-exporter-collectors) y sockets de SSSD fallidos en SRV-APP01. Corregidos en los roles node_exporter y ad_member.
-- 2026-11-22 · RESUELTO (revisión de accesos 2026-T4): root tenía en los 5 Linux una clave autorizada (la deja cloud-init) y
-  labadmin@adm-ans01 aceptaba la clave de la plantilla, cuya privada está en PVE01. Retiradas con el rol hardening.
-- 2026-11-22 · Pendiente: alertas "promiscuous mode" de auditd en MON01 y SRV-APP01 (las provoca Docker al crear sus
-  interfaces): afinar la regla en Wazuh para esos hosts.
+## Open findings
+- 2026-11-22 · RESOLVED: SRV-APP01 on kernel 6.8.0-147 (rebuilt from the template). The patching role rebooted it into
+  151 and purged the old one.
+- 2026-11-22 · RESOLVED: failed `openipmi.service` on 4 servers (`ipmitool` comes in as a recommended package of
+  node-exporter-collectors) and failed SSSD sockets on SRV-APP01. Fixed in the node_exporter and ad_member roles.
+- 2026-11-22 · RESOLVED (access review 2026-Q4): root had an authorized key on the 5 Linux hosts (left by cloud-init) and
+  labadmin@adm-ans01 accepted the template's key, whose private half is on PVE01. Removed with the hardening role.
+- 2026-11-22 · Open: auditd "promiscuous mode" alerts on MON01 and SRV-APP01 (Docker triggers them when it creates its
+  interfaces): tune the rule in Wazuh for those hosts.

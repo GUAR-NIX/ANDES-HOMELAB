@@ -1,37 +1,39 @@
-# Bitácora de implementación (Fases 0 a 11)
+🇺🇸 **English** · 🇪🇸 [Español](README.es.md)
 
-**[📄 Abrir la bitácora en PDF](https://github.com/GUAR-NIX/ANDES-HOMELAB/releases/download/artifacts-v1/BITACORA-PASO-A-PASO.pdf)** (185 páginas)
+# Implementation log (Phases 0 to 11)
 
-Es el diario de obra del proyecto: cada paso, en el orden en que se hizo, con **434 capturas de pantalla**, los comandos
-ejecutados, los errores que aparecieron y cómo se resolvieron. Es la evidencia de que todo lo que se cuenta en el
-[README](../../README.es.md) y en la [guía del proyecto](../GUIA-DEL-PROYECTO.md) se hizo de verdad.
+**[📄 Open the log as a PDF](https://github.com/GUAR-NIX/ANDES-HOMELAB/releases/download/artifacts-v1/BITACORA-PASO-A-PASO.pdf)** (185 pages, Spanish)
 
-| Fase | Contenido |
+It is the project's build diary: every step, in the order it was done, with **434 screenshots**, the commands that were
+run, the errors that appeared and how they were solved. It is the evidence that everything described in the
+[README](../../README.md) and in the [project guide](../GUIA-DEL-PROYECTO.md) was really done.
+
+| Phase | Contents |
 |---|---|
-| 0 | Preparación del anfitrión: virtualización anidada, HVCI, imágenes |
-| 1 | Proxmox VE, post-instalación y plantilla cloud-init |
-| 2 | OPNsense, VLAN, matriz de flujos, DNS y VPN WireGuard |
-| 3 | Active Directory, estructura de la empresa, GPO y Linux en el dominio |
-| 4 | Servidores endurecidos (Lynis, CIS) y PKI interna |
-| 5 | Andes App en Docker y proxy en la DMZ |
-| 6 | Prometheus, Grafana, alertas y SLO |
-| 7 | Wazuh, casos de uso, vulnerabilidades e incidente simulado |
-| 8 | Terraform, Ansible y CI en GitHub Actions |
-| 9 | Proxmox Backup Server y simulacros de recuperación |
-| 10 | Runbooks, cambios, inventario, rutinas y capacidad |
-| 11 | Publicación del portafolio |
+| 0 | Host preparation: nested virtualization, HVCI, images |
+| 1 | Proxmox VE, post-install and cloud-init template |
+| 2 | OPNsense, VLANs, flow matrix, DNS and WireGuard VPN |
+| 3 | Active Directory, company structure, GPOs and Linux in the domain |
+| 4 | Hardened servers (Lynis, CIS) and internal PKI |
+| 5 | Andes App on Docker and a proxy in the DMZ |
+| 6 | Prometheus, Grafana, alerts and SLOs |
+| 7 | Wazuh, use cases, vulnerabilities and a simulated incident |
+| 8 | Terraform, Ansible and CI on GitHub Actions |
+| 9 | Proxmox Backup Server and recovery drills |
+| 10 | Runbooks, changes, inventory, routines and capacity |
+| 11 | Portfolio publication |
 
-## Versión pública: qué se ha ocultado
+## Public version: what was hidden
 
-Antes de publicarla se revisó **el texto y el contenido de cada captura** (reconocimiento óptico de caracteres sobre las
-434 imágenes, revisión visual de las 27 con palabras de riesgo y comparación con las credenciales reales del
-laboratorio). Todo lo que podía dar acceso aparece tapado con una franja negra **«REDACTADO»**:
+Before publishing it, **the text and content of every screenshot** were reviewed (optical character recognition over the
+434 images, a visual review of the 27 with risky words and a comparison with the lab's real credentials). Everything
+that could grant access is covered with a black **"REDACTADO"** (redacted) bar:
 
-- contraseñas (por ejemplo, la que muestra el instalador de Wazuh al terminar);
-- tokens de API, identificadores de tokens y códigos de un solo uso (TOTP);
-- cadenas largas con aspecto de secreto (claves, hashes y huellas, aunque muchas no lo sean).
+- passwords (for example, the one the Wazuh installer shows when it finishes);
+- API tokens, token identifiers and one-time codes (TOTP);
+- long strings that look like secrets (keys, hashes and fingerprints, even though many are not).
 
-Las contraseñas que se escribían en comandos ya estaban ocultas en las capturas originales (franjas grises). Las
-direcciones IP son privadas (10.x y 192.168.x) y el dominio `corp.lab.internal` no existe fuera del laboratorio.
+Passwords typed into commands were already hidden in the original screenshots (grey bars). The IP addresses are private
+(10.x and 192.168.x) and the `corp.lab.internal` domain does not exist outside the lab.
 
-*Bitácora de Erick Guarnizo · Andes homelab.*
+*Log by Erick Guarnizo · Andes homelab.*

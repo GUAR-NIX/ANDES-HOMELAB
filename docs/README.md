@@ -1,26 +1,28 @@
-# Documentación de operación · Andes (corp.lab.internal)
+🇺🇸 **English** · 🇪🇸 [Español](README.es.md)
 
-Objetivo: que otra persona pueda operar el laboratorio leyendo estos documentos.
+# Operations documentation · Andes (corp.lab.internal)
 
-¿Primera vez aquí? Empieza por la **[Guía del proyecto](GUIA-DEL-PROYECTO.md)** (la historia completa, fase por fase)
-y ten a mano el **[Glosario](GLOSARIO.md)**.
+Goal: that someone else can operate the lab by reading these documents.
 
-| Carpeta | Contenido |
+First time here? Start with the **[Project guide](GUIA-DEL-PROYECTO.md)** (the full story, phase by phase) and keep the
+**[Glossary](GLOSARIO.md)** at hand. Both are in Spanish; the folder indexes below are in English and Spanish.
+
+| Folder | Contents |
 |---|---|
-| [adr/](adr/README.md) | Decisiones de arquitectura: por qué el diseño es como es |
-| [runbooks/](runbooks/README.md) | Procedimientos paso a paso: altas, certificados, parcheo, disco lleno, restauraciones, incidentes |
-| [cambios/](cambios/README.md) | Gestión de cambios: tipos, registro y plantilla |
-| [incidents/](incidents/INC-0001.md) | Informes de incidentes con línea de tiempo, causa raíz y acciones |
-| [dr/](dr/plan-continuidad.md) | Plan de continuidad, resultados de los simulacros y recuperación del firewall |
-| [inventario/](inventario/inventario.md) | Inventario de VM y servidores, generado con `scripts/inventario.py` |
-| [diagramas/](diagramas/README.md) | Red y flujos, dependencias, copias y flujo de cambios (Mermaid) |
-| [operacion/](operacion/README.md) | Rutinas: revisión semanal, parcheo mensual, revisión de accesos, capacidad |
+| [adr/](adr/README.md) | Architecture decisions: why the design is the way it is |
+| [runbooks/](runbooks/README.md) | Step-by-step procedures: onboarding, certificates, patching, full disk, restores, incidents |
+| [cambios/](cambios/README.md) | Change management: types, log and template |
+| [incidents/](incidents/INC-0001.md) | Incident reports with timeline, root cause and actions |
+| [dr/](dr/plan-continuidad.md) | Business continuity plan, drill results and firewall recovery |
+| [inventario/](inventario/inventario.md) | Inventory of VMs and servers, generated with `scripts/inventario.py` |
+| [diagramas/](diagramas/README.md) | Network and flows, dependencies, backups and change flow (Mermaid) |
+| [operacion/](operacion/README.md) | Routines: weekly review, monthly patching, access review, capacity |
 
-## Primeros pasos para quien llega
-1. Conectar la VPN WireGuard (`lab-mgmt`) y entrar en ADM-ANS01: `ssh labadmin@10.10.10.10`.
-2. Leer las ADR 0001, 0002 y 0007 y el diagrama de red.
-3. Comprobar el estado: `~/andes-config/scripts/verificar-servicios.sh`.
-4. Antes de tocar nada: abrir un cambio (docs/cambios) y seguir el runbook correspondiente.
+## First steps for newcomers
+1. Connect the WireGuard VPN (`lab-mgmt`) and log in to ADM-ANS01: `ssh labadmin@10.10.10.10`.
+2. Read ADRs 0001, 0002 and 0007 and the network diagram.
+3. Check the status: `~/andes-config/scripts/verificar-servicios.sh`.
+4. Before touching anything: open a change (docs/cambios) and follow the matching runbook.
 
-Los secretos no están en este repositorio: viven en Ansible Vault (`ansible/group_vars/all/vault.yml`, cifrado), en
-`~/.secrets` de ADM-ANS01 (permisos 600) y en el gestor de contraseñas del responsable.
+Secrets are not in this repository: they live in Ansible Vault (`ansible/group_vars/all/vault.yml`, encrypted), in
+`~/.secrets` on ADM-ANS01 (permissions 600) and in the owner's password manager.
